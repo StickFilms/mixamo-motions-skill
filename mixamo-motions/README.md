@@ -7,7 +7,7 @@ Give Claude a script or describe a scene, and this skill picks the best **Mixamo
 |---|---|
 | `SKILL.md` | The skill itself (Claude reads this) |
 | `scripts/download_animations.cjs` | **Animation downloader**: downloads every Mixamo motion (~2,090 clips, ~1.1 GB FBX) with your own account |
-| `scripts/find_animation.cjs` | Motion search: `node find_animation.cjs "sitting laughing"` (English or Turkish) |
+| `scripts/find_animation.cjs` | Motion search: `node find_animation.cjs "walking while texting"` (English or Turkish) |
 | `scripts/mixamo.js` | three.js retarget module (FBX → Toon2D pose) |
 | `_list.json` | Names and descriptions of every Mixamo motion |
 

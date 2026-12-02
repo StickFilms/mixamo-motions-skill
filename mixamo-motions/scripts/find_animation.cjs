@@ -1,5 +1,5 @@
 // Finds Mixamo motions for an action described in Turkish or English, from the downloaded library's _list.json.
-//   node find_animation.cjs "sitting laughing" [--n 8] [--dir ~/MixamoAll]
+//   node find_animation.cjs "walking while texting" [--n 8] [--dir ~/MixamoAll]
 // Prints the best matches with their file names on disk (missing = not downloaded yet).
 const fs = require('fs'), path = require('path'), os = require('os');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -43,14 +43,13 @@ const list = JSON.parse(fs.readFileSync(listFile, 'utf8'));
 const files = new Set(fs.readdirSync(DIR));
 const safe = (s) => s.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim();
 
+// walking->walk, clapping->clapp->clap, sits->sit (same stemming on query and clip words)
+const stem = (w) => { const b = w.replace(/(ing|ed|es|s)$/, ''); w = b.length >= 3 ? b : w; return w.length > 3 && w[w.length - 1] === w[w.length - 2] ? w.slice(0, -1) : w; };
 const scored = list.map((m) => {
   const name = m.name.toLowerCase(), desc = (m.description || '').toLowerCase();   // English names: plain lowercase (tr turns I into dotless ı)
+  const nw = new Set(name.split(/[^a-z]+/).map(stem)), dw = new Set(desc.split(/[^a-z]+/).map(stem));
   let s = 0;
-  for (const t of terms) {
-    let stem = t.length > 5 ? t.replace(/(ing|ed|es|s)$/, '') : t;   // walking->walk, clapping->clapp->clap
-    if (stem.length > 3 && stem[stem.length - 1] === stem[stem.length - 2]) stem = stem.slice(0, -1);   // clapp -> clap
-    if (name.includes(stem)) s += 3; if (desc.includes(stem)) s += 1;
-  }
+  for (const t of terms) { const st = stem(t); if (nw.has(st)) s += 3; if (dw.has(st)) s += 1; }   // whole words only: "sit" no longer hits "situps"
   return { m, s };
 }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.m.name.length - b.m.name.length).slice(0, N);
 
