@@ -1,0 +1,4 @@
+node_modules/
+*.fbx
+_failed.json
+_chrome/
