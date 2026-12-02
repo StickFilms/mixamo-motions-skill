@@ -5,11 +5,11 @@ description: Picks the right Mixamo motions for every action in a cartoon-short 
 
 # Mixamo motions for Toon2D characters
 
-The whole Mixamo library (FBX, without skin, 30 fps) lives in `~/MixamoAll/` (download it with `scripts/animasyon_indir.cjs`), with the motion list in `_list.json` (a copy ships next to this file).
+The whole Mixamo library (FBX, without skin, 30 fps) lives in `~/MixamoAll/` (download it with `scripts/download_animations.cjs`), with the motion list in `_list.json` (a copy ships next to this file).
 Scripts live in this skill folder under `scripts/`.
 
 ## 0. Library (once)
-- `node scripts/animasyon_indir.cjs` opens Brave/Chrome/Edge on mixamo.com. The user logs in themselves (never ask for or type their password). The script then downloads every motion, can resume, and writes failures to `_failed.json`. Run it again until nothing fails. `--limit N` for a test.
+- `node scripts/download_animations.cjs` opens Brave/Chrome/Edge on mixamo.com. The user logs in themselves (never ask for or type their password). The script then downloads every motion, can resume, and writes failures to `_failed.json`. Run it again until nothing fails. `--limit N` for a test.
 - Use the clips only inside our videos. Never redistribute the raw FBX files.
 
 ## 1. Find the actions in the prompt
@@ -17,7 +17,7 @@ Read the user's prompt / script / `cook/BRIEF.md` beat by beat. For every charac
 Also include the implied ones: someone who "comes in" walks; someone who "gets scared" in a chair grips and recoils; an idle listener needs an idle/listening loop, never a frozen pose.
 
 ## 2. Pick a clip per action
-- `node scripts/animasyon_bul.cjs "<action in Turkish or English>" [--n 8]` ranks motions by name and description. If the Turkish query misses, retry in English Mixamo wording ("sitting laughing", "standing up", "texting").
+- `node scripts/find_animation.cjs "<action in Turkish or English>" [--n 8]` ranks motions by name and description (English, or Turkish via a built-in word map). If a Turkish query misses, retry in English Mixamo wording ("sitting laughing", "standing up", "texting").
 - Prefer: matching posture (seated clips for seated characters), a length close to the beat, and the calmer/cleaner variant. Prefer in-place clips when our own path drives the root.
 - Write a table into `cook/BRIEF.md`: beat | character | action | chosen clip file | trim (start–end s) | speed | contacts (feet planted, hand on X, seat). **Show the table to the user before animating.**
 - If no clip fits, say so and fall back to our hand-made pose for that action.

@@ -1,31 +1,31 @@
 # mixamo-motions — Claude Code skill
 
-Claude'a bir senaryo verdiğinde her hareket için (yürüme, oturma, gülme, düşme...) en uygun Mixamo animasyonunu seçtiren ve 2D cartoon karakterlere uygulatan skill.
+Give Claude a script or describe a scene, and this skill picks the best **Mixamo** animation for every action (walk, sit, laugh, fall, wave...) and drives your 2D cartoon characters with it.
 
-## İçindekiler
-| Dosya | Ne işe yarar |
+## What's inside
+| File | Purpose |
 |---|---|
-| `SKILL.md` | Skill'in kendisi (Claude bunu okur) |
-| `scripts/animasyon_indir.cjs` | **Animasyon indirme scripti**: Mixamo'daki tüm hareketleri (~2090 klip, ~1.1 GB FBX) kendi hesabına indirir |
-| `scripts/animasyon_bul.cjs` | Türkçe/İngilizce hareket araması: `node animasyon_bul.cjs "otururken gülüyor"` |
-| `scripts/mixamo.js` | three.js retarget modülü (FBX → Toon2D poz) |
-| `_list.json` | Tüm Mixamo hareketlerinin adı ve açıklaması |
+| `SKILL.md` | The skill itself (Claude reads this) |
+| `scripts/download_animations.cjs` | **Animation downloader**: downloads every Mixamo motion (~2,090 clips, ~1.1 GB FBX) with your own account |
+| `scripts/find_animation.cjs` | Motion search: `node find_animation.cjs "sitting laughing"` (English or Turkish) |
+| `scripts/mixamo.js` | three.js retarget module (FBX → Toon2D pose) |
+| `_list.json` | Names and descriptions of every Mixamo motion |
 
-## Kurulum
-1. Bu `mixamo-motions` klasörünü şuraya kopyala:
+## Setup
+1. Copy this `mixamo-motions` folder into:
    - Windows: `%USERPROFILE%\.claude\skills\`
    - Mac/Linux: `~/.claude/skills/`
-2. Node.js kur (18+), sonra scripts klasöründe: `npm i playwright`
-3. Animasyonları indir:
+2. Install Node.js 18+, then inside `scripts/`: `npm i playwright`
+3. Download the animations:
    ```
-   node scripts/animasyon_indir.cjs
+   node scripts/download_animations.cjs
    ```
-   - Brave / Chrome / Edge penceresi açılır, **mixamo.com'a kendi ücretsiz Adobe hesabınla giriş yap**. Script gerisini yapar.
-   - Dosyalar `~/MixamoAll` klasörüne iner. Başka klasör için: `--out D:/Mixamo`
-   - Tarayıcı bulunamazsa: `--browser "C:/.../chrome.exe"`
-   - Önce deneme: `--limit 5`. Yarıda kalırsa tekrar çalıştır, kaldığı yerden devam eder; hata alanlar `_failed.json`'a yazılır.
-4. Claude Code'da bir sahne/hareket anlat; skill otomatik devreye girer.
+   - A Brave / Chrome / Edge window opens: **log in to mixamo.com with your own free Adobe account**. The script does the rest.
+   - Files go to `~/MixamoAll`. Different folder: `--out D:/Mixamo`
+   - Browser not found? `--browser "C:/.../chrome.exe"`
+   - Test first with `--limit 5`. If it stops, just run it again — it resumes where it left off; failed clips are logged in `_failed.json` and retried.
+4. In Claude Code, describe a scene or what a character does — the skill kicks in automatically.
 
-## Notlar
-- `scripts/mixamo.js` three.js (`three/webgpu`), `FBXLoader` ve bir `toon2d.js` (karakter `BODY` ölçüleri) bekler. Kendi karakter rig'ine göre uyarla.
-- Ham FBX dosyaları pakette yok: Adobe Mixamo şartları ham dosyaların dağıtılmasına izin vermez. Herkes kendi hesabıyla indirir; videolarında kullanmak serbesttir.
+## Notes
+- `scripts/mixamo.js` expects three.js (`three/webgpu`), `FBXLoader` and a `toon2d.js` exporting your character's `BODY` lengths. Adapt it to your own rig.
+- Raw FBX files are not included: Adobe's Mixamo terms don't allow redistributing them. Everyone downloads them with their own free account; using them in your videos is fine.

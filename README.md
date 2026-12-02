@@ -1,20 +1,20 @@
 # mixamo-motions — Claude Code skill
 
-Claude Code'a bir senaryo verdiğinde her hareket için (yürüme, oturma, gülme, düşme...) en uygun **Mixamo** animasyonunu seçtiren ve 2D cartoon karakterlere uygulatan skill.
+A **Claude Code** skill that picks the right **Mixamo** animation for every action in your script (walk, sit, laugh, fall, wave...) and applies it to 2D cartoon characters — plus a script that downloads the entire Mixamo library in one go.
 
-## Hızlı kurulum
-1. Sağ üstteki yeşil **Code → Download ZIP** ile indir ve zip'i aç.
-2. İçindeki `mixamo-motions` klasörünü kopyala:
+## Quick setup
+1. Click the green **Code → Download ZIP** button above and unzip it.
+2. Copy the `mixamo-motions` folder into:
    - Windows: `%USERPROFILE%\.claude\skills\`
    - Mac/Linux: `~/.claude/skills/`
-3. Animasyonları kendi Mixamo hesabınla indir (Node.js 18+ gerekli):
+3. Download the animations with your own Mixamo account (requires Node.js 18+):
    ```
    cd mixamo-motions/scripts
    npm i playwright
-   node animasyon_indir.cjs
+   node download_animations.cjs
    ```
-   Açılan tarayıcıda mixamo.com'a giriş yap, gerisini script yapar (~2090 klip, ~1.1 GB, `~/MixamoAll` klasörüne).
+   Log in to mixamo.com in the browser window that opens; the script handles the rest (~2,090 clips, ~1.1 GB, saved to `~/MixamoAll`).
 
-Ayrıntılar: [mixamo-motions/README.md](mixamo-motions/README.md)
+Full details: [mixamo-motions/README.md](mixamo-motions/README.md)
 
-> Ham Mixamo FBX dosyaları bu repoda yok: Adobe şartları dağıtılmalarına izin vermez. Herkes kendi ücretsiz hesabıyla indirir.
+> Raw Mixamo FBX files are not in this repo: Adobe's terms don't allow redistributing them. Everyone downloads them with their own free account.

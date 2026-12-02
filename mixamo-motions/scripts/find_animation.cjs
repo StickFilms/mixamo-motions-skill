@@ -1,11 +1,11 @@
 // Finds Mixamo motions for an action described in Turkish or English, from the downloaded library's _list.json.
-//   node animasyon_bul.cjs "otururken gülüyor" [--n 8] [--dir ~/MixamoAll]
+//   node find_animation.cjs "sitting laughing" [--n 8] [--dir ~/MixamoAll]
 // Prints the best matches with their file names on disk (missing = not downloaded yet).
 const fs = require('fs'), path = require('path'), os = require('os');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const DIR = arg('--dir', path.join(os.homedir(), 'MixamoAll')), N = +arg('--n', 8);
 const query = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !(all[i - 1] || '').startsWith('--')).join(' ');
-if (!query) { console.log('usage: node animasyon_bul.cjs "<action>"'); process.exit(1); }
+if (!query) { console.log('usage: node find_animation.cjs "<action>"'); process.exit(1); }
 
 // Turkish stems -> English Mixamo words (stem match, so "yürüyor", "yürürken", "yürü" all hit "yürü")
 const TR = {
@@ -38,7 +38,7 @@ for (const [tr, en] of Object.entries(TR)) if (tr.trim().includes(' ') ? words.i
 const terms = [...new Set(words.split(/[^a-zçğıöşü]+/).filter((w) => w.length > 1 && !STOP.has(w)))];
 
 const listFile = path.join(DIR, '_list.json');
-if (!fs.existsSync(listFile)) { console.log(`no ${listFile} yet: run node animasyon_indir.cjs first`); process.exit(1); }
+if (!fs.existsSync(listFile)) { console.log(`no ${listFile} yet: run node download_animations.cjs first`); process.exit(1); }
 const list = JSON.parse(fs.readFileSync(listFile, 'utf8'));
 const files = new Set(fs.readdirSync(DIR));
 const safe = (s) => s.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim();

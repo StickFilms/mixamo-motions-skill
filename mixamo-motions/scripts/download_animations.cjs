@@ -1,7 +1,7 @@
 // Downloads every Mixamo motion as FBX (without skin, 30 fps) on the account's current character.
 // A visible Brave window opens on mixamo.com: log in there once (the profile is kept, so later runs skip the login).
 // Resumable: files already on disk are skipped; failures go to _failed.json and are retried on the next run.
-//   node animasyon_indir.cjs [--limit N] [--out DIR] [--browser PATH]
+//   node download_animations.cjs [--limit N] [--out DIR] [--browser PATH]
 // Default DIR: ~/MixamoAll. Browser: Brave, Chrome or Edge, found automatically (or --browser / BROWSER env).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
