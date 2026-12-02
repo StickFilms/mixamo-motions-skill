@@ -12,9 +12,9 @@ Give Claude a script or describe a scene, and this skill picks the best **Mixamo
 | `_list.json` | Names and descriptions of every Mixamo motion |
 
 ## Setup
-1. Copy this `mixamo-motions` folder into:
-   - Windows: `%USERPROFILE%\.claude\skills\`
-   - Mac/Linux: `~/.claude/skills/`
+1. Copy this `mixamo-motions` folder into your animation project (the folder with your characters and scenes):
+   `<your-project>/.claude/skills/` — Claude Code picks it up whenever you work in that project.
+   For every project: `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`).
 2. Install Node.js 18+, then inside `scripts/`: `npm i playwright`
 3. Download the animations:
    ```
@@ -27,5 +27,5 @@ Give Claude a script or describe a scene, and this skill picks the best **Mixamo
 4. In Claude Code, describe a scene or what a character does — the skill kicks in automatically.
 
 ## Notes
-- `scripts/mixamo.js` expects three.js (`three/webgpu`), `FBXLoader` and a `toon2d.js` exporting your character's `BODY` lengths. Adapt it to your own rig.
+- Copy `scripts/mixamo.js` into your project's `src/`. It expects three.js (`three/webgpu`), `FBXLoader` and a `toon2d.js` exporting your character's `BODY` lengths. Adapt it to your own rig.
 - Raw FBX files are not included: Adobe's Mixamo terms don't allow redistributing them. Everyone downloads them with their own free account; using them in your videos is fine.

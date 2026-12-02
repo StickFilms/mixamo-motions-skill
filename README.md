@@ -4,9 +4,9 @@ A **Claude Code** skill that picks the right **Mixamo** animation for every acti
 
 ## Quick setup
 1. Click the green **Code → Download ZIP** button above and unzip it.
-2. Copy the `mixamo-motions` folder into:
-   - Windows: `%USERPROFILE%\.claude\skills\`
-   - Mac/Linux: `~/.claude/skills/`
+2. Copy the `mixamo-motions` folder into your animation project (the folder with your characters and scenes):
+   `<your-project>/.claude/skills/` — Claude Code then uses it whenever you work in that project.
+   To have it in every project instead: `~/.claude/skills/` (Windows: `%USERPROFILE%\.claude\skills\`).
 3. Download the animations with your own Mixamo account (requires Node.js 18+):
    ```
    cd mixamo-motions/scripts
